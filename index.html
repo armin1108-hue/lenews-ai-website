@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>국토환경뉴스 · 국토환경TV — AI 신문방송 웹/앱</title>
+<meta name="description" content="국토환경뉴스·국토환경TV AI 신문방송 웹/앱 — 독자 포털, 자사 기사 기반 AI 지식검색(환각 0%), 4단계 AI 뉴스룸 CMS, NotebookLM 제작 도우미, 글로벌·국가기관 자동 수집, 기관·기자 수익공유 허브">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:title" content="국토환경뉴스 · 국토환경TV — AI 신문방송 웹/앱">
+<meta property="og:description" content="독자 포털 · AI 지식검색 · 4단계 AI 뉴스룸 · NotebookLM 다중 제작 · 글로벌 자동 수집 · 기관·기자 수익공유 허브">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+
+<!-- 아이콘 스프라이트 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H4z"/><path d="M17 8h3v11h-3"/><path d="M7 9h7M7 12h7M7 15h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17M5 7.5h14M5 16.5h14"/></symbol>
+  <symbol id="i-hub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.3.2 4 1.7 4.5 4.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v3h3L19 8l-3-3L4 17z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 20V11M12 20V5M17 20V14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></symbol>
+  <symbol id="i-present" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="11" rx="1"/><path d="M12 15v5M8 20h8M7 8.5h6M7 11.5h4"/></symbol>
+  <symbol id="i-comic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4" width="8" height="7"/><rect x="13" y="4" width="7.5" height="7"/><rect x="3.5" y="12.5" width="8" height="7.5"/><rect x="13" y="12.5" width="7.5" height="7.5"/><path d="M6 7.5h3M15.5 7.5h2.5M6 16h3M15.5 16h2.5"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 3l4 3 4-3"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-10.2A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.2C19 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5c2.5-.8 5.3-.6 8 1 2.7-1.6 5.5-1.8 8-1v13c-2.5-.8-5.3-.6-8 1-2.7-1.6-5.5-1.8-8-1z"/><path d="M12 6v13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-2.8 7.7-7 9.5-4.2-1.8-7-5-7-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span id="mastDate">2026년 12월 21일 월요일</span>
+      <span class="opt">제호 국토환경뉴스 · 국토환경TV ｜ 서울 아 53760</span>
+      <span class="opt">발행인 이종성 ｜ 편집국장 윤정화</span>
+      <span class="opt">웹판 WEB EDITION · <b id="onlineDot">ONLINE</b></span>
+    </div>
+    <div class="nameplate">
+      <h1>국토환경뉴스 <span class="amp">·</span> 국토환경TV</h1>
+      <p class="sub"><b>AI 신문방송 웹/앱</b> — 독자 포털 · AI 지식검색 · 4단계 AI 뉴스룸 · NotebookLM 다이제스트 · 글로벌 자동 수집 · 기관·기자 허브</p>
+      <div class="mast-strip">
+        <span class="live"><i></i>AI ENGINE LIVE</span>
+        <span>기사 <b id="statArticles">0</b>건</span>
+        <span>면 <b>7</b>개</span>
+        <span>AI 검색 <b>환각 0%</b></span>
+        <span>배지 <b>Open Badges 3.0</b></span>
+        <span>후원 정산 <b>기자 85%</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="modtabs" aria-label="시스템 모듈">
+  <div class="modtabs-in" role="tablist">
+    <button class="modtab" role="tab" id="tab-portal" aria-selected="true" aria-controls="view-portal" data-mod="portal"><span class="num">01</span>독자 포털</button>
+    <button class="modtab" role="tab" id="tab-research" aria-selected="false" aria-controls="view-research" data-mod="research"><span class="num">02</span>AI 지식검색</button>
+    <button class="modtab" role="tab" id="tab-newsroom" aria-selected="false" aria-controls="view-newsroom" data-mod="newsroom"><span class="num">03</span>AI 뉴스룸</button>
+    <button class="modtab" role="tab" id="tab-ingest" aria-selected="false" aria-controls="view-ingest" data-mod="ingest"><span class="num">04</span>글로벌 자동 수집</button>
+    <button class="modtab" role="tab" id="tab-support" aria-selected="false" aria-controls="view-support" data-mod="support"><span class="num">05</span>기관·기자 허브</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ① 독자 포털 -->
+  <section class="view on wrap" id="view-portal" role="tabpanel" aria-labelledby="tab-portal">
+    <div id="portalIndex">
+      <div class="secbar" id="sectionBar" role="group" aria-label="지면 섹션"></div>
+      <div id="portalLead"></div>
+      <div class="clips" id="portalClips"></div>
+    </div>
+    <div id="articleDetail" hidden></div>
+  </section>
+
+  <!-- ② AI 지식검색 -->
+  <section class="view wrap" id="view-research" role="tabpanel" aria-labelledby="tab-research">
+    <div class="view-head">
+      <h2>국토환경 AI 리서치 <span class="count" id="researchCount"></span></h2>
+      <p>자연어로 질문하면 <b>국토환경뉴스 자사 기사 원문만</b> 검색·종합합니다. 한국어 토크나이징 + BM25 유사도 + 핵심 문장 추출로, 원문에 없는 사실은 답하지 않습니다(환각 0%). 브라우저에 내장된 엔진이 서버 없이 바로 답합니다.</p>
+    </div>
+    <form class="qform" id="qform" autocomplete="off">
+      <label class="sr" for="qinput">질문 입력</label>
+      <input id="qinput" type="search" placeholder="예: 기후위기·탄소중립 기사 요약" enterkeyhint="search">
+      <button class="btn accent" type="submit">질문하기</button>
+    </form>
+    <div class="chips" id="qchips"></div>
+    <div class="sync-row">
+      <span><b>최신 기사 동기화</b> — lenews.kr 공개 목록에서 새 기사를 확인합니다. 네트워크가 안 되면 내장 아카이브를 그대로 둡니다.</span>
+      <button class="btn ghost sm" type="button" id="syncBtn">lenews.kr 동기화</button>
+      <span class="status" id="syncStatus" role="status"></span>
+    </div>
+    <div id="researchResult"></div>
+  </section>
+
+  <!-- ③ AI 뉴스룸 -->
+  <section class="view wrap" id="view-newsroom" role="tabpanel" aria-labelledby="tab-newsroom">
+    <div class="view-head">
+      <h2>AI 뉴스룸 · 홍보기자 CMS</h2>
+      <p>현장 메모·보도자료와 유튜브 URL을 넣으면 <b>제목 3종 · 정제 본문 · 형광펜 · 3줄 요약 · 국토환경TV(Vids) 숏폼 대본 · 유튜브 설명란(기사 링크 포함) · 영문 요약 · 디지털 배지 2종(Open Badges 3.0)</b>을 한 번에 만듭니다. 단계별로 AI가 맡는 직무가 달라지고, <b>NotebookLM 다중 제작 도우미</b>로 인포그래픽·엑셀(CSV)·PPT 목차·4~8컷 만화 콘티까지 원클릭으로 뽑습니다.</p>
+    </div>
+    <h3 class="sr">4단계 AI 직무 선택</h3>
+    <div class="levels" id="levelBox" role="group" aria-label="4단계 AI 직무 선택기"></div>
+    <div class="lvl-focus" id="levelFocus"></div>
+
+    <label class="field">
+      <span>현장 메모 · 보도자료 (사실만 입력하세요)</span>
+      <textarea id="memoInput" placeholder="현장에서 본 것, 보도자료 문장을 그대로 붙여넣으세요."></textarea>
+    </label>
+    <div class="two-col">
+      <label class="field"><span>국토환경TV 유튜브 URL (선택)</span>
+        <input id="ytInput" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+      <label class="field"><span>작성자 · 소속 (배지 수여자)</span>
+        <input id="authorInput" type="text" placeholder="예: 김민지 기자 / ○○중학교"></label>
+    </div>
+    <div class="actions">
+      <button class="btn accent" type="button" id="genBtn"><svg class="glyph"><use href="#i-spark"></use></svg>AI 기사·영상 일괄 생성</button>
+      <button class="btn ghost" type="button" id="sampleBtn">예시 메모 채우기</button>
+      <span class="status" id="genStatus" role="status"></span>
+    </div>
+
+    <details class="ai-studio" id="aiStudio">
+      <summary><svg class="glyph"><use href="#i-spark"></use></svg>Google AI Studio(Gemini) 연동 — 프롬프트 복사 · 선택적 Gemini 다듬기</summary>
+      <p class="tip">아래 프롬프트를 <b>Google AI Studio(aistudio.google.com)</b>에 붙여넣으면 같은 결과를 Gemini로 한 번 더 다듬을 수 있습니다. 내장 엔진만으로도 모든 산출물이 만들어지며, Gemini 연동은 <b>선택 사항</b>입니다.</p>
+      <div class="tool-actions">
+        <button class="btn sm ghost" type="button" id="promptRefresh">프롬프트 새로고침</button>
+        <button class="btn sm" type="button" id="promptCopy"><svg class="glyph"><use href="#i-copy"></use></svg>프롬프트 복사</button>
+      </div>
+      <pre class="prompt-box" id="aiStudioPrompt"></pre>
+      <div class="key-row">
+        <label class="sr" for="aiKey">Gemini API 키</label>
+        <input id="aiKey" type="password" autocomplete="off" placeholder="Gemini API 키(선택 · 이 브라우저에만 저장)">
+        <button class="btn sm accent" type="button" id="geminiBtn"><svg class="glyph"><use href="#i-key"></use></svg>Gemini로 제목·요약 다듬기</button>
+      </div>
+      <p class="tip" id="geminiStatus" role="status"></p>
+    </details>
+
+    <div id="cmsResult"></div>
+  </section>
+
+  <!-- ④ 글로벌·국가기관 자동 수집 -->
+  <section class="view wrap" id="view-ingest" role="tabpanel" aria-labelledby="tab-ingest">
+    <div class="view-head">
+      <h2>글로벌·국가기관 자동 뉴스 수집·업로드</h2>
+      <p>대한민국 정책브리핑과 UN News · UNEP · UNESCO 공개 피드를 모아 <b>국토·환경·ESG·교육 적합도</b>를 채점하고, 해외 소식은 <b>한국어 번역 + 국토환경뉴스 시각(국내 지자체·기업·학교 시사점) + 3줄 요약 + 형광펜 + 국토환경TV 숏폼 대본</b>으로 재구성합니다. 모드에 따라 자동 업로드하거나 4단계 데스크 검수 대기열에 올립니다.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><b>STEP 1</b><h5>수집</h5><p>정책브리핑·부처 보도자료 + UN News · UNEP · UNESCO 피드</p></div>
+      <div class="flow-step"><b>STEP 2</b><h5>적합도 필터</h5><p>국토·환경·ESG·교육·아름다운학교 키워드 가중 점수 (기준 30점)</p></div>
+      <div class="flow-step"><b>STEP 3</b><h5>AI 재구성</h5><p>한국어 번역 · 국토환경뉴스 시각 · 3줄 요약 · 형광펜 · 숏폼 대본</p></div>
+      <div class="flow-step"><b>STEP 4</b><h5>업로드</h5><p>자동 업로드 또는 데스크 검수 승인 후 포털·AI 검색에 반영</p></div>
+    </div>
+    <h3 style="font-family:var(--serif);margin:8px 0 4px;font-size:18px">수집 소스</h3>
+    <div class="src-list" id="sourceList"></div>
+    <h3 style="font-family:var(--serif);margin:8px 0 4px;font-size:18px">업로드 모드</h3>
+    <div class="mode-row" id="modeRow">
+      <label class="mode-opt"><input type="radio" name="ingmode" value="review"><span><b>데스크 검수 대기</b><small>재구성된 기사를 대기열에 올리고, 4단계 데스크가 [발행 승인]을 누르면 포털에 반영합니다. (권장)</small></span></label>
+      <label class="mode-opt"><input type="radio" name="ingmode" value="auto"><span><b>자동 업로드</b><small>적합도 기준(30점)을 넘은 기사를 변환 즉시 포털과 AI 지식검색에 자동 업로드합니다.</small></span></label>
+    </div>
+    <div class="actions">
+      <button class="btn accent" type="button" id="ingestBtn"><svg class="glyph"><use href="#i-globe"></use></svg>지금 수집·AI 재구성 실행</button>
+      <label class="status" for="maxSel">한 번에 처리</label>
+      <select id="maxSel" style="min-height:44px;padding:6px 10px;border:1px solid var(--rule-strong);background:var(--card)">
+        <option value="2">최대 2건</option><option value="3" selected>최대 3건</option><option value="5">최대 5건</option>
+      </select>
+      <span class="status" id="ingestStatus" role="status"></span>
+    </div>
+    <div id="ingestResult"></div>
+    <div id="queueWrap"></div>
+    <div id="recentWrap"></div>
+    <p class="tip">※ 이 웹/앱은 2026-12-21 실제 공개 피드(정책브리핑·UN News·UNEP·UNESCO)에서 수집한 최신 스냅샷을 내장해 수집·적합도 필터·번역·재구성·검수·발행 전 과정을 브라우저에서 그대로 재현합니다. 운영에서는 같은 동작을 매일 아침 예약 작업(서버리스 <code>api/ingest</code>)으로 돌리고, 원문 기사 전문은 저작권·제휴 범위에 맞춰 요약·인용 중심으로 재구성합니다.</p>
+  </section>
+
+  <!-- ⑤ 기관·기자 허브 -->
+  <section class="view wrap" id="view-support" role="tabpanel" aria-labelledby="tab-support">
+    <div class="view-head">
+      <h2>기관 지원 &amp; 기자 수익공유 허브</h2>
+      <p>아름다운학교운동본부 × 한국교육연구소 × 국토환경뉴스가 지자체·기관·기업·학교의 자체 홍보를 돕습니다. <b>기관 파견 홍보기자(A트랙)</b>와 <b>수익공유 독립·청년기자(B트랙)</b> 2-Track 요금제, <b>시장가 광고 단가표</b>를 확인하고 필요한 것을 신청해 주세요.</p>
+    </div>
+    <div class="svc" id="svcList"></div>
+    <div id="feeHub"></div>
+    <h3 style="font-family:var(--serif);margin:22px 0 6px;font-size:20px;border-top:2px solid var(--rule-strong);padding-top:14px">참여 · 상담 신청</h3>
+    <form id="inqForm" autocomplete="on">
+      <div class="two-col">
+        <label class="field"><span>기관명 *</span><input name="org" required placeholder="예: ○○시청 · ○○초등학교"></label>
+        <label class="field"><span>담당자 성함</span><input name="name" placeholder="예: 홍길동"></label>
+        <label class="field"><span>연락처 (이메일 또는 전화) *</span><input name="contact" required placeholder="예: 010-0000-0000 / mail@school.kr"></label>
+        <label class="field"><span>관심 프로그램</span>
+          <select name="kind">
+            <option>A트랙 · 수습기자 트랙 (수습기자증·AI활용교육 2급·인턴실습 6개월)</option>
+            <option>A트랙 · 정식기자 트랙 (정식기자증 월회비·AI활용교육 1급)</option>
+            <option>B트랙 · 수익공유 독립·청년기자 (후원 85%·광고 R/S 20~30%)</option>
+            <option>B트랙 · 2단계 협동조합 조합원 참여</option>
+            <option>② 홍보·광고 대행 — 배너 광고</option>
+            <option>② 홍보·광고 대행 — 기사형 기획보도</option>
+            <option>국토환경TV 영상 제작 + 기사 연계 패키지</option>
+            <option>기관 연간 회원·홍보 패키지</option>
+            <option>③ 기사 작성 디지털 배지</option>
+            <option>④ 기사 증빙 기반 활동 인증 디지털 배지</option>
+            <option>⑤ AI·지속가능성 이벤트</option>
+            <option>⑥ 4단계 AI 직무 배분 + 기사·영상 동시 제작</option>
+            <option>기타 문의</option>
+          </select></label>
+      </div>
+      <label class="field"><span>문의 내용</span><textarea name="message" rows="3" placeholder="원하시는 일정, 대상 규모 등을 적어 주세요."></textarea></label>
+      <div class="actions"><button class="btn accent" type="submit">참여·상담 신청 보내기</button><span class="status" id="inqStatus" role="status"></span></div>
+    </form>
+    <div id="inqResult"></div>
+    <p class="tip">※ 정적(웹) 배포에서는 접수 내용이 이 브라우저에 저장되며, 서버리스 <code>api/inquiry</code>를 연결하면 담당자 DB로 바로 접수됩니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div><b>국토환경뉴스 · 국토환경TV</b> ｜ 서울시 서초구 서운로 서초월드 오피스텔 1603호 ｜ 대표전화 02-3480-1139</div>
+      <div>AI 신문방송 웹/앱 — 기사 데이터: lenews.kr 공개 기사 23건 · 글로벌 피드: UN News / UNEP / UNESCO / 대한민국 정책브리핑 · 디지털 배지: Open Badges 3.0</div>
+      <div class="foot-links"><a href="https://www.lenews.kr" target="_blank" rel="noopener">lenews.kr</a><span>·</span><a href="https://github.com/armin1108-hue/lenews-ai-website" target="_blank" rel="noopener">GitHub 저장소</a><span>·</span><span>v1.0 웹 배포판</span></div>
+    </div>
+    <div>© 국토환경뉴스 · 국토환경TV</div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="모바일 앱 내비게이션">
+  <button type="button" data-mod="portal" aria-selected="true"><svg class="glyph"><use href="#i-home"></use></svg><span>포털</span></button>
+  <button type="button" data-mod="research" aria-selected="false"><svg class="glyph"><use href="#i-search"></use></svg><span>AI검색</span></button>
+  <button type="button" data-mod="newsroom" aria-selected="false"><svg class="glyph"><use href="#i-pen"></use></svg><span>뉴스룸</span></button>
+  <button type="button" data-mod="ingest" aria-selected="false"><svg class="glyph"><use href="#i-globe"></use></svg><span>자동수집</span></button>
+  <button type="button" data-mod="support" aria-selected="false"><svg class="glyph"><use href="#i-hub"></use></svg><span>허브</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data/lenews-data.js"></script>
+<script src="./assets/engine.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>

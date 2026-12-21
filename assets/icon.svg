@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#f4efe4"/>
+  <rect x="48" y="92" width="416" height="328" rx="18" fill="#171512"/>
+  <rect x="76" y="120" width="360" height="44" fill="#f4efe4"/>
+  <text x="256" y="153" text-anchor="middle" font-family="Georgia, 'Noto Serif KR', serif" font-weight="800" font-size="34" fill="#171512">국토환경뉴스 · TV</text>
+  <rect x="76" y="184" width="220" height="24" fill="#b3261e"/>
+  <rect x="76" y="224" width="220" height="14" fill="#c8bfab"/>
+  <rect x="76" y="248" width="200" height="14" fill="#c8bfab"/>
+  <rect x="76" y="272" width="220" height="14" fill="#c8bfab"/>
+  <rect x="76" y="296" width="180" height="14" fill="#c8bfab"/>
+  <rect x="76" y="320" width="220" height="14" fill="#c8bfab"/>
+  <rect x="320" y="184" width="116" height="176" rx="8" fill="#1f5d43"/>
+  <circle cx="378" cy="252" r="34" fill="#b3261e"/>
+  <path d="M368 236l24 16-24 16z" fill="#f4efe4"/>
+  <rect x="336" y="306" width="84" height="10" fill="#f4efe4"/>
+  <rect x="348" y="326" width="60" height="10" fill="#f4efe4" opacity=".7"/>
+</svg>

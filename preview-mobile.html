@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 미리보기 — 국토환경뉴스 · 국토환경TV AI 웹/앱</title>
+<style>
+  html,body{margin:0;height:100%;background:#1b1d22;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+  .stage{position:relative;width:430px;height:880px;transform-origin:center center}
+  .phone{position:absolute;left:20px;top:18px;width:390px;height:844px;border-radius:44px;background:#0b0c0f;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px #3a3d45 inset}
+  .phone iframe{width:390px;height:824px;border:0;border-radius:36px;background:#f4efe4;display:block}
+  .cap{position:absolute;left:0;right:0;bottom:-2px;text-align:center;color:#8f8779;font-size:11px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="phone"><iframe src="./index.html" title="국토환경뉴스 모바일 화면"></iframe></div>
+  <div class="cap">MOBILE 390 × 844 · 동일 페이지·동일 코드</div>
+</div>
+<script>
+(function(){
+  function fit(){
+    var s = Math.min(1, (window.innerHeight - 16) / 880, (window.innerWidth - 16) / 430);
+    document.getElementById("stage").style.transform = "scale(" + s + ")";
+  }
+  fit(); window.addEventListener("resize", fit);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "국토환경뉴스 · 국토환경TV — AI 신문방송 웹/앱",
+  "short_name": "국토환경뉴스",
+  "description": "독자 포털 · AI 지식검색 · 4단계 AI 뉴스룸 · NotebookLM 제작 도우미 · 글로벌 자동 수집 · 기관·기자 수익공유 허브",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#171512",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
