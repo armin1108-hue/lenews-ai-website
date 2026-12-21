@@ -844,7 +844,7 @@
   function buildInfographic(article) {
     const body = article.body || "";
     const sents = sentencesOf(article);
-    const nums = numSnippets(body, 6, true);
+    const nums = numSnippets(body, 10, true).filter(n => !/제\s*\d+\s*회/.test(n)).slice(0, 6);
     const stats = nums.map((n, i) => {
       const src = sents.find(s => s.includes(n)) || (article.summary && article.summary[i]) || "";
       return { no: i + 1, value: n, context: trim(src, 64) };
@@ -855,6 +855,7 @@
       if (!dateSet.includes(d)) dateSet.push(d);
     }
     for (const m of matchAll(body, /\d{1,2}월\s*\d{1,2}일/g)) { const d = m[0].trim(); if (!dateSet.includes(d) && dateSet.length < 4) dateSet.push(d); }
+    const timeline = dateSet.filter(d => !dateSet.some(o => o !== d && o.includes(d)));
     const orgs = [];
     for (const m of matchAll(body, ORG_RE)) { const o = m[0].trim(); if (o.length >= 3 && !orgs.includes(o)) orgs.push(o); if (orgs.length >= 6) break; }
     const compare = stats.slice(0, 4).map(s => ({ name: s.value, weight: s.value.length }));
@@ -862,7 +863,7 @@
       headline: article.title,
       kicker: (SECTION_VISUAL[article.section] || SECTION_VISUAL["전체"]).label + " · " + article.section,
       lead: article.dek || (article.summary && article.summary[0]) || trim(body, 120),
-      stats, timeline: dateSet.map(d => ({ date: d, label: (sents.find(s => s.includes(d.replace(/\s+/g, " "))) || "").slice(0, 70) || article.title })),
+      stats, timeline: timeline.map(d => ({ date: d, label: (sents.find(s => s.includes(d.replace(/\s+/g, " "))) || "").slice(0, 70) || article.title })),
       orgs, compare,
       footer: "출처: 국토환경뉴스(lenews.kr) · 생성: NotebookLM 다중 제작 도우미",
       source_url: article.source_url || ""
@@ -874,7 +875,8 @@
     (article.summary || []).forEach((s, i) => rows.push(["AI 3줄 요약", "요약 " + (i + 1), trim(s, 120), "기사 요약"]));
     (article.highlights || []).forEach((h, i) => rows.push(["형광펜 핵심", "하이라이트 " + (i + 1), h, "기사 본문 강조 구절"]));
     let n = 0;
-    for (const sn of numSnippets(article.body || "", 12, false)) {
+    for (const sn of numSnippets(article.body || "", 14, false)) {
+      if (/제\s*\d+\s*회/.test(sn)) continue;
       const src = sents.find(s => s.includes(sn)) || "";
       rows.push(["핵심 수치", "수치 " + (++n), sn, trim(src, 120)]); if (n >= 8) break;
     }
@@ -895,7 +897,7 @@
   }
   function buildPptOutline(article) {
     const sents = sentencesOf(article);
-    const nums = numSnippets(article.body || "", 6, true);
+    const nums = numSnippets(article.body || "", 10, true).filter(n => !/제\s*\d+\s*회/.test(n)).slice(0, 6);
     const sum = article.summary || [];
     const slides = [];
     slides.push({ no: 1, layout: "표지", title: article.title, bullets: [(article.section || "") + " · " + (article.published_at || "") + " · 국토환경뉴스", (article.dek || "").slice(0, 90)], note: "표지 슬라이드 — 제목·면·날짜. 배경은 신문용지 크림, 표제는 세리프." });

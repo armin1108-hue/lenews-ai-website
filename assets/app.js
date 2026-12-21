@@ -57,6 +57,7 @@
     PERSIST.seq.queue = Math.max(PERSIST.seq.queue || 0, 0, ...q.map(it => it.id || 0));
     PERSIST.seq.support = Math.max(PERSIST.seq.support || 0, 0, ...DATA.supports.map(s => s.id || 0));
     PERSIST.seq.inquiry = Math.max(PERSIST.seq.inquiry || 0, 0, ...DATA.inquiries.map(i => i.id || 0));
+    S.research = null;
   }
 
   const S = {
@@ -66,7 +67,7 @@
     level: 1, generated: null, chosenTitle: 0, published: null,
     research: null, ingestRun: null,
     supAmount: 5000, supMsg: "",
-    nbTab: "info", nbTarget: "current"
+    nbTab: "info", nbTarget: "current", leadInit: false
   };
 
   const SAMPLE_MEMO = "아름다운학교운동본부는 2026년 12월 17일 오후 2시 고려대학교 백주년기념관에서 제27회 아름다운학교 대상 및 제5회 기후변화 대응 ESG경영대상 시상식을 개최했다.\n이번 시상식에서는 교육기관 28개 기관과 ESG경영 우수기관 12개 기관 등 총 40개 기관이 수상의 영예를 안았다.\n교육부장관상에는 도안초등학교, 부산개성중학교, 청원여자중학교가, 기후에너지환경부장관상에는 양도중학교가 수상했다.\n고려대학교 지속가능원이 ESG경영대상 대상을 받았고, 국토환경뉴스는 수상기관의 우수 교육활동과 ESG 실천사례를 기사와 영상으로 확산할 예정이다.\n아름다운학교운동본부 이인규 상임대표는 \"아이들의 오늘을 바꾸는 작은 실천이 미래교육의 큰 씨앗이 된다\"고 밝혔다.";
@@ -319,7 +320,11 @@
       $("#portalClips").innerHTML = '<div class="empty-note">이 면에는 아직 기사가 없습니다. AI 뉴스룸에서 발행하거나 글로벌 자동 수집을 실행해 보세요.</div>';
       return;
     }
-    const lead = list[0];
+    /* 리드 기사: 자사 취재(lenews) 기사를 우선하되, 없으면 첫 기사 */
+    const leadIdx = Math.max(0, list.findIndex(a => a.source_type === "lenews"));
+    const lead = list[leadIdx];
+    const rest = list.filter(x => x.id !== lead.id);
+    if (!S.leadInit) { S.leadInit = true; S.cardSummary.add(lead.id); }
     const sumOn = S.cardSummary.has(lead.id);
     $("#portalLead").innerHTML = `
       <article class="lead">
@@ -329,7 +334,7 @@
             <h2>${esc(lead.title)}</h2>
           </button>
           <p class="dek">${esc(lead.dek)}</p>
-          <div class="byline"><span>${esc(lead.author)}</span><span>${esc(lead.source_name)}</span>${lead.badge ? '<span>배지: ' + esc(lead.badge) + '</span>' : ''}</div>
+          <div class="byline"><span>${esc(lead.author)}</span>${lead.source_name && lead.source_name !== lead.author ? '<span>' + esc(lead.source_name) + '</span>' : ''}${lead.badge ? '<span>배지: ' + esc(lead.badge) + '</span>' : ''}</div>
           <div class="tgl-row">
             <button class="tgl" type="button" data-sum="${lead.id}" aria-pressed="${sumOn}"><svg class="glyph"><use href="#i-list"></use></svg>AI 3줄 요약</button>
             <button class="tgl mark" type="button" data-mark="${lead.id}" aria-pressed="${S.cardMark.has(lead.id)}"><svg class="glyph"><use href="#i-pencil"></use></svg>노란 형광펜</button>
@@ -340,12 +345,11 @@
         <aside class="ai-box" aria-label="리드 기사 AI 요약">
           <div class="ai-label">AI DESK — 3줄 핵심 요약</div>
           <h3>${esc(lead.title)}</h3>
-          ${(lead.summary || []).length ? "<ol>" + lead.summary.map(s => "<li>" + esc(s) + "</li>").join("") + "</ol>" : '<p class="tiny">요약이 아직 없습니다.</p>'}
+          ${sumOn ? ((lead.summary || []).length ? "<ol>" + lead.summary.map(s => "<li>" + esc(s) + "</li>").join("") + "</ol>" : '<p class="tiny">요약이 아직 없습니다.</p>') : '<p class="tiny">요약 숨김 — [AI 3줄 요약] 버튼을 누르면 3줄 핵심 요약이 표시됩니다.</p>'}
           <div class="snip"><b>핵심 팩트</b> — ${(lead.highlights || []).slice(0, 2).map(h => esc(h)).join(" · ") || "표시할 수치 없음"}</div>
           <div class="tgl-row"><button class="btn ghost sm" type="button" data-open="${lead.id}">기사 전문 읽기</button></div>
         </aside>
       </article>`;
-    const rest = list.slice(1);
     $("#portalClips").innerHTML = rest.map(a => clipHTML(a)).join("") || '<div class="empty-note">이 면의 다른 기사가 아직 없습니다.</div>';
     bindPortalEvents();
   }
@@ -427,8 +431,8 @@
         <div class="kicker"><span class="tag">${esc(a.section)}</span><span>${esc(a.published_at)}</span><span>${esc(a.author)}</span>${feedTag(a)}${supportChipHTML(a.id)}</div>
         <h2>${esc(a.title)}</h2>
         <p class="dek">${esc(a.dek)}</p>
-        <div class="byline"><span>${esc(a.source_name)}</span>
-          ${a.source_url && a.source_url.startsWith("http") && a.source_type !== "cms" ? '<a href="' + esc(a.source_url) + '" target="_blank" rel="noopener">원문 보기</a>' : '<span>발행 주소: ' + esc(a.source_url) + "</span>"}
+        <div class="byline"><span>${esc(a.author)}</span>${a.source_name && a.source_name !== a.author ? '<span>' + esc(a.source_name) + '</span>' : ''}
+          ${a.source_url && a.source_url.startsWith("http") && a.source_type !== "cms" ? '<a href="' + esc(a.source_url) + '" target="_blank" rel="noopener">원문 보기</a>' : '<span>발행 주소(시연): ' + esc(a.source_url) + "</span>"}
         </div>
         <div class="tgl-row">
           <button class="tgl" type="button" data-dt="summary" aria-pressed="${dState.summary}"><svg class="glyph"><use href="#i-list"></use></svg>AI 3줄 핵심 요약</button>
@@ -883,7 +887,7 @@
     const a = res.article;
     out.innerHTML = `<div class="stamp">발행 완료<small>${esc(a.section)} ・ ${esc(a.published_at)} ・ 제${a.id}호</small></div>
       <p style="font-size:14.5px"><b>${esc(a.title)}</b> — ${esc(res.message || "")}</p>
-      <p class="tiny">발행 주소: ${esc(res.article_url || a.source_url)} · 이제 독자 포털과 AI 지식검색에서 바로 검색됩니다.</p>
+      <p class="tiny">발행 주소(시연): ${esc(res.article_url || a.source_url)} · 이제 독자 포털과 AI 지식검색에서 바로 검색됩니다.</p>
       <div class="actions"><button class="btn" type="button" id="goArticle">발행 기사 보기</button><button class="btn ghost" type="button" id="goPortal">독자 포털로</button></div>`;
     $("#goArticle").addEventListener("click", () => { S.mod = "portal"; S.section = "전체"; S.openId = a.id; S.detail = { summary: true, marks: false, tv: true, badge: true }; switchMod("portal"); });
     $("#goPortal").addEventListener("click", () => { S.mod = "portal"; S.section = "전체"; S.openId = null; switchMod("portal"); });
