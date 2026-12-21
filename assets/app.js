@@ -393,7 +393,7 @@
     const amounts = [1000, 5000, 10000, 30000];
     const author = a.author || "국토환경뉴스";
     return `<div class="support-box" id="supportBox">
-      <h4><svg class="glyph"><use href="#i-heart"></use></svg>이 기자 응원하기 <small style="font-family:var(--sans);font-size:12px;color:var(--ink-3);font-weight:600">오마이뉴스형 원고료 후원</small></h4>
+      <h4><svg class="glyph"><use href="#i-heart"></use></svg><span>이 기자 응원하기</span><small>오마이뉴스형 원고료 후원</small></h4>
       <p class="lead-line"><span class="who">${esc(author)}</span> 기자에게 응원의 한마디와 원고료를 보냅니다. 결제 수수료를 제외한 <b>85%</b>가 작성 기자에게 직접 정산됩니다.</p>
       <div class="sup-amounts" role="group" aria-label="응원 금액 선택">
         ${amounts.map(am => `<button class="sup-amt" type="button" data-amt="${am}" aria-pressed="${S.supAmount === am}">${won(am)}<small>기자 ${won(E.supportShare(am))}</small></button>`).join("")}
@@ -495,6 +495,7 @@
       $("#syncBtn").addEventListener("click", runSync);
     }
     if (S.research && S.research.query) drawResearch(S.research);
+    else { const rb = $("#researchResult"); if (rb) rb.innerHTML = ""; }
   }
   function runSearch(q) {
     const box = $("#researchResult");
