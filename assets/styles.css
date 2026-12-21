@@ -523,7 +523,8 @@ main{padding-bottom:40px}
 .b-card ul{margin:0;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.55}
 .roadmap{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
 @media (min-width:780px){.roadmap{grid-template-columns:1fr 1fr}}
-.road-step{border-top:3px solid var(--green);background:var(--paper);padding:10px 12px 12px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.road-step{display:block;border-top:3px solid var(--green);background:var(--paper);padding:10px 12px 12px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
+.road-step b,.road-step h5,.road-step p{display:block}
 .road-step b{font-family:var(--mono);font-size:11.5px;color:var(--green);letter-spacing:.04em}
 .road-step h5{font-family:var(--serif);font-size:17px;margin:3px 0 4px}
 .road-step p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
